@@ -1,0 +1,56 @@
+CREATE DATABASE tienda_informatica;
+USE tienda_informatica;
+ 
+-- Tabla Producto
+CREATE TABLE Producto (
+    codigo INT PRIMARY KEY AUTO_INCREMENT,
+    descripcion VARCHAR(200) NOT NULL,
+    precio DECIMAL(10, 2) NOT NULL,
+    num_existencias INT DEFAULT 0
+);
+ 
+-- Tabla Cliente
+CREATE TABLE Cliente (
+    codigo INT PRIMARY KEY AUTO_INCREMENT,
+    nombre VARCHAR(100) NOT NULL,
+    apellidos VARCHAR(100) NOT NULL,
+    direccion VARCHAR(200),
+    telefono VARCHAR(20)
+);
+ 
+-- Tabla Proveedor
+CREATE TABLE Proveedor (
+    codigo INT PRIMARY KEY AUTO_INCREMENT,
+    nombre VARCHAR(100) NOT NULL,
+    apellidos VARCHAR(100) NOT NULL,
+    direccion VARCHAR(200),
+    provincia VARCHAR(50),
+    telefono VARCHAR(20)
+);
+ 
+-- Tabla de relación entre Cliente y Producto
+CREATE TABLE Compra (
+    codigo_cliente INT,
+    codigo_producto INT,
+    fecha DATE NOT NULL,
+    PRIMARY KEY (codigo_cliente, codigo_producto, fecha),
+    FOREIGN KEY (codigo_cliente) REFERENCES Cliente(codigo)
+        ON DELETE CASCADE
+        ON UPDATE CASCADE,
+    FOREIGN KEY (codigo_producto) REFERENCES Producto(codigo)
+        ON DELETE CASCADE
+        ON UPDATE CASCADE
+);
+ 
+-- Tabla de relación entre Proveedor y Producto
+CREATE TABLE Suministra (
+    codigo_proveedor INT,
+    codigo_producto INT,
+    PRIMARY KEY (codigo_proveedor, codigo_producto),
+    FOREIGN KEY (codigo_proveedor) REFERENCES Proveedor(codigo)
+        ON DELETE CASCADE
+        ON UPDATE CASCADE,
+    FOREIGN KEY (codigo_producto) REFERENCES Producto(codigo)
+        ON DELETE CASCADE
+        ON UPDATE CASCADE
+);

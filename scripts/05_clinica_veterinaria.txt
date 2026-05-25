@@ -1,0 +1,75 @@
+CREATE DATABASE clinica_veterinaria;
+USE clinica_veterinaria;
+ 
+-- Tabla Propietario
+CREATE TABLE Propietario (
+    cedula VARCHAR(20) PRIMARY KEY,
+    apellidos VARCHAR(100) NOT NULL,
+    nombres VARCHAR(100) NOT NULL,
+    direccion VARCHAR(200),
+    telefonos VARCHAR(100)
+);
+ 
+-- Tabla Familiar 
+CREATE TABLE Familiar (
+    cedula VARCHAR(20) PRIMARY KEY,
+    nombre VARCHAR(100) NOT NULL,
+    telefono VARCHAR(20),
+    cedula_propietario VARCHAR(20) NOT NULL UNIQUE,
+    FOREIGN KEY (cedula_propietario) REFERENCES Propietario(cedula)
+        ON DELETE CASCADE
+        ON UPDATE CASCADE
+);
+ 
+-- Tabla Mascota
+CREATE TABLE Mascota (
+    identificador INT PRIMARY KEY AUTO_INCREMENT,
+    nombre VARCHAR(100) NOT NULL,
+    fecha_nacimiento DATE,
+    tipo VARCHAR(50),
+    cedula_propietario VARCHAR(20) NOT NULL,
+    FOREIGN KEY (cedula_propietario) REFERENCES Propietario(cedula)
+        ON DELETE RESTRICT
+        ON UPDATE CASCADE
+);
+ 
+-- Tabla Personal
+CREATE TABLE Personal (
+    codigo INT PRIMARY KEY AUTO_INCREMENT,
+    cedula VARCHAR(20) NOT NULL UNIQUE,
+    nombre VARCHAR(100) NOT NULL
+);
+ 
+-- Tabla Veterinario 
+CREATE TABLE Veterinario (
+    codigo INT PRIMARY KEY,
+    fecha_alta DATE,
+    especialidad VARCHAR(100),
+    FOREIGN KEY (codigo) REFERENCES Personal(codigo)
+        ON DELETE CASCADE
+        ON UPDATE CASCADE
+);
+ 
+-- Tabla Auxiliar 
+CREATE TABLE Auxiliar (
+    codigo INT PRIMARY KEY,
+    base_cotizacion DECIMAL(10, 2),
+    FOREIGN KEY (codigo) REFERENCES Personal(codigo)
+        ON DELETE CASCADE
+        ON UPDATE CASCADE
+);
+ 
+-- Tabla de relación entre Mascota y Veterinario
+CREATE TABLE Pasa_Consulta (
+    identificador_mascota INT,
+    codigo_veterinario INT,
+    fecha DATE,
+    diagnostico TEXT,
+    PRIMARY KEY (identificador_mascota, codigo_veterinario, fecha),
+    FOREIGN KEY (identificador_mascota) REFERENCES Mascota(identificador)
+        ON DELETE CASCADE
+        ON UPDATE CASCADE,
+    FOREIGN KEY (codigo_veterinario) REFERENCES Veterinario(codigo)
+        ON DELETE CASCADE
+        ON UPDATE CASCADE
+);

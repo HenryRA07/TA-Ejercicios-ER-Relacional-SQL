@@ -1,0 +1,57 @@
+CREATE DATABASE empresa_transporte;
+USE empresa_transporte;
+ 
+-- Tabla Provincia
+CREATE TABLE Provincia (
+    codigo_provincia INT PRIMARY KEY AUTO_INCREMENT,
+    nombre VARCHAR(100) NOT NULL
+);
+ 
+-- Tabla Camionero
+CREATE TABLE Camionero (
+    cedula VARCHAR(20) PRIMARY KEY,
+    nombre VARCHAR(100) NOT NULL,
+    telefono VARCHAR(20),
+    direccion VARCHAR(200),
+    salario DECIMAL(10, 2),
+    poblacion VARCHAR(100)
+);
+ 
+-- Tabla Paquete
+CREATE TABLE Paquete (
+    codigo_paquete INT PRIMARY KEY AUTO_INCREMENT,
+    descripcion VARCHAR(200),
+    destinatario VARCHAR(150) NOT NULL,
+    direccion_destinatario VARCHAR(200) NOT NULL,
+    cedula_camionero VARCHAR(20) NOT NULL,
+    codigo_provincia INT NOT NULL,
+    FOREIGN KEY (cedula_camionero) REFERENCES Camionero(cedula)
+        ON DELETE RESTRICT
+        ON UPDATE CASCADE,
+    FOREIGN KEY (codigo_provincia) REFERENCES Provincia(codigo_provincia)
+        ON DELETE RESTRICT
+        ON UPDATE CASCADE
+);
+ 
+-- Tabla Camión
+CREATE TABLE Camion (
+    matricula VARCHAR(20) PRIMARY KEY,
+    modelo VARCHAR(50),
+    tipo VARCHAR(50),
+    potencia INT
+);
+ 
+-- Tabla de relación N:M entre Camionero y Camión (Conduce)
+-- con atributo fecha
+CREATE TABLE Conduce (
+    cedula_camionero VARCHAR(20),
+    matricula_camion VARCHAR(20),
+    fecha DATE,
+    PRIMARY KEY (cedula_camionero, matricula_camion, fecha),
+    FOREIGN KEY (cedula_camionero) REFERENCES Camionero(cedula)
+        ON DELETE CASCADE
+        ON UPDATE CASCADE,
+    FOREIGN KEY (matricula_camion) REFERENCES Camion(matricula)
+        ON DELETE CASCADE
+        ON UPDATE CASCADE
+);

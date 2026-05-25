@@ -1,0 +1,52 @@
+CREATE DATABASE discos_musicales;
+USE discos_musicales;
+ 
+-- Tabla Género Musical
+CREATE TABLE Genero_Musical (
+    id_genero INT PRIMARY KEY AUTO_INCREMENT,
+    nombre VARCHAR(50) NOT NULL
+);
+ 
+-- Tabla Cantante
+CREATE TABLE Cantante (
+    id_cantante INT PRIMARY KEY AUTO_INCREMENT,
+    nombre VARCHAR(100) NOT NULL,
+    pais VARCHAR(50)
+);
+ 
+-- Tabla Disco
+CREATE TABLE Disco (
+    id_disco INT PRIMARY KEY AUTO_INCREMENT,
+    titulo VARCHAR(150) NOT NULL,
+    precio DECIMAL(10, 2),
+    id_genero INT NOT NULL,
+    id_cantante INT NOT NULL,
+    FOREIGN KEY (id_genero) REFERENCES Genero_Musical(id_genero)
+        ON DELETE RESTRICT
+        ON UPDATE CASCADE,
+    FOREIGN KEY (id_cantante) REFERENCES Cantante(id_cantante)
+        ON DELETE RESTRICT
+        ON UPDATE CASCADE
+);
+ 
+-- Tabla Canción
+CREATE TABLE Cancion (
+    id_cancion INT PRIMARY KEY AUTO_INCREMENT,
+    titulo VARCHAR(150) NOT NULL
+);
+ 
+-- Tabla de relación entre Disco y Canción
+CREATE TABLE Contiene (
+    id_disco INT,
+    id_cancion INT,
+    posicion INT NOT NULL,
+    PRIMARY KEY (id_disco, id_cancion),
+    FOREIGN KEY (id_disco) REFERENCES Disco(id_disco)
+        ON DELETE CASCADE
+        ON UPDATE CASCADE,
+    FOREIGN KEY (id_cancion) REFERENCES Cancion(id_cancion)
+        ON DELETE CASCADE
+        ON UPDATE CASCADE,
+    UNIQUE (id_disco, posicion)
+);
+ 
